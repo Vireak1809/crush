@@ -301,14 +301,14 @@
       ខ្ញុំ <strong>ស្រឡាញ់</strong> អ្នក ✨
     </p>
 
-    <p class="question">តើអ្នកព្រម <strong>ជាមួយ</strong>ខ្ញុំទេ? 💕</p>
+    <p class="question">តើអ្នកព្រម <strong>នៅជាមួយ</strong>ខ្ញុំដែលឬទេ? 💕</p>
 
     <div class="btn-area" id="btnArea">
       <button class="btn btn-yes" id="btnYes" onclick="handleYes()">
-        💗 ជាស្រឡាញ់
+        💗 ok babe 😘
       </button>
       <button class="btn btn-no" id="btnNo">
-        😅 ពិន mes
+        😅 pin mes
       </button>
     </div>
   </div>
@@ -318,8 +318,8 @@
     <span class="big-heart">💖</span>
     <h2>យើងជាគូស្នេហ៍ហើយ!</h2>
     <p>
-      អរគុណណាស់ដែលព្រម 🥰<br>
-      ខ្ញុំនឹងស្រឡាញ់អ្នករហូត...<br>
+      អរគុណណាស់ដែលព្រមស្រឡាញ់ 🥰<br>
+      ខ្ញុំនឹងស្រឡាញ់អ្នកជានិច្ច​ <br>
       ជារៀងរហូតតែម្ដង 💕✨
     </p>
     <br>
@@ -382,14 +382,19 @@
     const mX = e.clientX !== undefined ? e.clientX : e.touches[0].clientX;
     const mY = e.clientY !== undefined ? e.clientY : e.touches[0].clientY;
 
-    // Direction away from pointer
+    // Direction away from pointer + randomness to move across screen
     let dx = bCx - mX;
     let dy = bCy - mY;
     const dist = Math.sqrt(dx * dx + dy * dy) || 1;
     dx = dx / dist;
     dy = dy / dist;
 
-    const jump = 120 + Math.random() * 80;
+    // Add randomness to move in more varied directions
+    dx += (Math.random() - 0.5) * 0.8;
+    dy += (Math.random() - 0.5) * 0.8;
+
+    // Larger jump to cover more screen
+    const jump = 200 + Math.random() * 250;
     let newX = bCx + dx * jump - btn.width  / 2;
     let newY = bCy + dy * jump - btn.height / 2;
 
